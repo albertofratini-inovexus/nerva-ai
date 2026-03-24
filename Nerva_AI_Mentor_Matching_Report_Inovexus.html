@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nerva AI — Mentor Matching Report | Inovexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#1a1a2e;background:#f0f4f8}
+.container{max-width:1440px;margin:0 auto;background:#fff;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#0f1b2d 0%,#0d2b4e 50%,#1a3a6b 100%);color:#fff;padding:3rem 2.5rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(41,182,246,0.1);pointer-events:none}
+header::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;border-radius:50%;background:rgba(21,87,153,0.18);pointer-events:none}
+.header-inner{position:relative;z-index:1}
+.header-badge{display:inline-block;background:rgba(41,182,246,0.2);border:1px solid rgba(41,182,246,0.5);color:#7ed6ff;font-size:0.78rem;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:1rem;text-transform:uppercase}
+header h1{font-size:2.8rem;font-weight:300;letter-spacing:-0.5px;margin-bottom:0.3rem}
+header h1 strong{font-weight:700;color:#29b6f6}
+.header-sub{font-size:1.15rem;opacity:0.85;margin-bottom:1.5rem}
+.header-meta{display:flex;gap:2.5rem;font-size:0.88rem;opacity:0.75;border-top:1px solid rgba(255,255,255,0.15);padding-top:1rem;flex-wrap:wrap}
+.header-meta span{display:flex;align-items:center;gap:6px}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0f1b2d,#1a3a6b);display:flex;gap:0;border-bottom:2px solid rgba(41,182,246,0.3)}
+.nav-link{padding:0.8rem 1.5rem;color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.82rem;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.2s}
+.nav-link:hover{background:rgba(41,182,246,0.15);color:#29b6f6}
+
+/* KPI BUTTONS */
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:linear-gradient(135deg,#0f1b2d,#1a3a6b)}
+.kpi-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.8rem 1rem;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,0.1);transition:all 0.3s;cursor:pointer;background:transparent;border-top:none;border-bottom:none;border-left:none;font-family:inherit}
+.kpi-btn:last-child{border-right:none}
+.kpi-btn:hover{background:rgba(41,182,246,0.15)}
+.kpi-num{font-size:2.6rem;font-weight:700;color:#29b6f6;line-height:1}
+.kpi-label{font-size:0.8rem;opacity:0.8;margin-top:0.3rem;text-transform:uppercase;letter-spacing:1px;text-align:center}
+.kpi-sub{font-size:0.72rem;opacity:0.55;margin-top:2px}
+
+/* STARTUP PROFILE */
+.startup-section{padding:2.5rem;background:#f8fafc;border-bottom:3px solid #e1e8f0}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.section-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.icon-blue{background:linear-gradient(135deg,#0f1b2d,#1a3a6b)}
+.icon-teal{background:linear-gradient(135deg,#0277bd,#0288d1)}
+.icon-green{background:linear-gradient(135deg,#1e7e44,#145c30)}
+.icon-orange{background:linear-gradient(135deg,#e07b25,#a8591a)}
+.section-title{font-size:1.4rem;font-weight:700;color:#0f1b2d}
+.section-subtitle{font-size:0.85rem;color:#64748b;margin-top:1px}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.profile-card{background:#fff;border-radius:10px;padding:1.2rem;border:1px solid #e1e8f0;border-left:4px solid #1a3a6b}
+.profile-card h4{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#64748b;margin-bottom:0.5rem}
+.profile-card p{font-size:0.9rem;color:#1a1a2e;line-height:1.5}
+.profile-card .tag-inline{display:inline-block;background:#e3f2fd;color:#0f1b2d;font-size:0.75rem;padding:2px 8px;border-radius:10px;margin:2px 2px 2px 0;font-weight:600}
+.bottleneck-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.bottleneck-list li{display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;color:#1a1a2e}
+.bottleneck-list li::before{content:'→';color:#29b6f6;font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* CONFIDENCE BANNER */
+.confidence-banner{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:#fff;padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.conf-left h3{font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.conf-left p{font-size:0.85rem;opacity:0.75;max-width:600px;line-height:1.5}
+.conf-score-block{text-align:center;flex-shrink:0}
+.conf-score-num{font-size:4rem;font-weight:700;color:#29b6f6;line-height:1}
+.conf-score-label{font-size:0.8rem;opacity:0.7;text-transform:uppercase;letter-spacing:1px}
+.conf-bar-wrap{flex:1;min-width:200px}
+.conf-bar-bg{background:rgba(255,255,255,0.15);border-radius:20px;height:14px;overflow:hidden}
+.conf-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#29b6f6,#0277bd);transition:width 1s ease}
+.conf-bar-labels{display:flex;justify-content:space-between;font-size:0.72rem;opacity:0.55;margin-top:4px}
+
+/* MENTOR SECTIONS */
+.mentors-section{padding:2.5rem}
+.tier-intro{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:#fff;border-radius:12px;padding:1.2rem 1.6rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.tier-badge-big{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:8px;padding:6px 16px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.tier-intro-text h3{font-size:1.15rem;font-weight:600}
+.tier-intro-text p{font-size:0.85rem;opacity:0.8;margin-top:2px}
+.mentor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:2.5rem}
+@media(max-width:900px){.mentor-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.kpi-bar{grid-template-columns:repeat(2,1fr)}}
+
+/* MENTOR CARDS */
+.mentor-card{border-radius:12px;overflow:hidden;border:1px solid #e1e8f0;background:#fff;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.mentor-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.13)}
+.mentor-card.top{border-top:4px solid #29b6f6}
+.mentor-card.qualified{border-top:4px solid #1a3a6b}
+.mentor-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.2rem 1.2rem 0.8rem}
+.mentor-rank{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.rank-top{background:linear-gradient(135deg,#0288d1,#0277bd)}
+.rank-qual{background:linear-gradient(135deg,#1a3a6b,#0f1b2d)}
+.mentor-name-block{flex:1}
+.mentor-name{font-size:1.05rem;font-weight:700;color:#0f1b2d;margin-bottom:3px}
+.mentor-tier-badge{display:inline-block;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:2px 10px;border-radius:10px}
+.badge-top{background:#e1f5fe;color:#0277bd}
+.badge-qual{background:#dce8f0;color:#1a3a6b}
+.mentor-location{font-size:0.8rem;color:#64748b;margin-top:4px;display:flex;align-items:center;gap:4px}
+.score-block{text-align:center;flex-shrink:0}
+.dmf-score{font-size:2rem;font-weight:700;color:#0288d1;line-height:1}
+.dmf-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:1px;color:#94a3b8}
+.score-bar-wrap{width:60px;margin:4px auto 0}
+.score-bar-bg{background:#e1e8f0;border-radius:4px;height:4px}
+.score-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#0288d1,#29b6f6)}
+.mentor-rationale{background:#f8fafc;border-left:3px solid #29b6f6;margin:0 1.2rem 1rem;padding:0.7rem 1rem;border-radius:0 8px 8px 0;font-size:0.85rem;color:#334155;line-height:1.55}
+.mentor-rationale strong{color:#0f1b2d}
+.tags-area{padding:0 1.2rem 1.2rem;display:flex;flex-direction:column;gap:0.5rem}
+.tag-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.tag-row-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#94a3b8;white-space:nowrap;padding-top:3px;min-width:70px}
+.tag{display:inline-block;font-size:0.72rem;padding:2px 9px;border-radius:10px;font-weight:600}
+.tag-sector{background:#e1f5fe;color:#0277bd}
+.tag-skill{background:#f0f9f0;color:#1e7e44}
+.tag-geo{background:#fff8e1;color:#a8591a}
+.linkedin-link{display:block;padding:0.75rem 1.2rem;background:#f8fafc;color:#0288d1;text-decoration:none;font-size:0.8rem;font-weight:600;border-top:1px solid #e1e8f0;transition:background 0.2s}
+.linkedin-link:hover{background:#e1f5fe}
+
+/* DASHBOARD */
+.dashboard-section{padding:2.5rem;background:#f8fafc;border-top:3px solid #e1e8f0}
+.charts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:1.5rem}
+.chart-card{background:#fff;border-radius:12px;padding:1.4rem;border:1px solid #e1e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.chart-card.full-width{grid-column:1/-1}
+.chart-title{font-size:0.88rem;font-weight:700;color:#0f1b2d;margin-bottom:1rem;padding-bottom:0.6rem;border-bottom:2px solid #e1e8f0}
+.chart-subtitle{font-size:0.75rem;color:#94a3b8;font-weight:400;margin-left:6px}
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-label{font-size:0.78rem;color:#334155;min-width:150px;flex-shrink:0}
+.bar-track{flex:1;background:#f0f4f8;border-radius:6px;height:22px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:0.7rem;font-weight:700;color:#fff;min-width:28px;transition:width 0.8s ease}
+.bar-val{font-size:0.78rem;font-weight:700;color:#64748b;min-width:24px;text-align:right}
+.stat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.stat-item{background:#fff;border-radius:10px;padding:1rem;text-align:center;border:1px solid #e1e8f0;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.stat-val{font-size:1.8rem;font-weight:700;color:#0f1b2d}
+.stat-label{font-size:0.72rem;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px}
+.coverage-grid{display:flex;flex-direction:column;gap:10px}
+.coverage-row{display:flex;align-items:center;gap:12px}
+.coverage-label{font-size:0.8rem;color:#334155;min-width:270px;flex-shrink:0;font-weight:600}
+.coverage-track{flex:1;background:#f0f4f8;border-radius:6px;height:24px;overflow:hidden}
+.coverage-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:0.7rem;color:#fff;font-weight:600;transition:width 0.8s ease}
+.coverage-score{font-size:0.82rem;font-weight:700;min-width:40px;text-align:right}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#0f1b2d,#1a3a6b);color:rgba(255,255,255,0.7);padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.82rem}
+</style>
+</head>
+<body>
+<div class="container" id="top">
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-badge">⚡ Inovexus · Mentor Matching Engine · AI Report</div>
+    <h1>Nerva AI — <strong>Mentor Matching Report</strong></h1>
+    <div class="header-sub">AI Operating System for Data Centers · Pre-Seed · 411 Mentors Evaluated</div>
+    <div class="header-meta">
+      <span>📅 March 2026</span>
+      <span>🏢 Inovexus Accelerator Program</span>
+      <span>🔬 Deep Matching · Weighted DMF Scoring Model</span>
+      <span>💡 Commitment: €125k–€175k</span>
+      <span>🌍 US · UK · LATAM · France</span>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a class="nav-link" href="#startup-profile">Startup Profile</a>
+  <a class="nav-link" href="#top-mentors">Top Mentors</a>
+  <a class="nav-link" href="#qualified-mentors">Qualified Mentors</a>
+  <a class="nav-link" href="#dashboard">Dashboard</a>
+</nav>
+
+<!-- KPI BAR -->
+<div class="kpi-bar">
+  <a class="kpi-btn" href="#top-mentors">
+    <div class="kpi-num">5</div>
+    <div class="kpi-label">Top Mentors</div>
+    <div class="kpi-sub">Score ≥ 8.5 / 10</div>
+  </a>
+  <a class="kpi-btn" href="#qualified-mentors">
+    <div class="kpi-num">10</div>
+    <div class="kpi-label">Qualified Mentors</div>
+    <div class="kpi-sub">Score 7.0–8.4 / 10</div>
+  </a>
+  <a class="kpi-btn" href="#dashboard">
+    <div class="kpi-num">3.6%</div>
+    <div class="kpi-label">Match Rate</div>
+    <div class="kpi-sub">15 / 411 evaluated</div>
+  </a>
+  <a class="kpi-btn" href="#dashboard">
+    <div class="kpi-num">76</div>
+    <div class="kpi-label">Confidence Score</div>
+    <div class="kpi-sub">Global / 100</div>
+  </a>
+</div>
+
+<!-- STARTUP PROFILE -->
+<section class="startup-section" id="startup-profile">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🏢</div>
+    <div>
+      <div class="section-title">Startup Profile — Ground Truth</div>
+      <div class="section-subtitle">Extracted from Deal Memo and Nerva AI pitch deck — used as sole matching reference</div>
+    </div>
+  </div>
+  <div class="profile-grid">
+    <div class="profile-card">
+      <h4>Sector &amp; Stage</h4>
+      <p>
+        <span class="tag-inline">AI for Data Centers</span>
+        <span class="tag-inline">Infrastructure Tech</span>
+        <span class="tag-inline">Energy Optimization</span>
+        <span class="tag-inline">Deep Tech B2B</span><br><br>
+        Stage: <strong>Pre-Seed</strong> raising $1M to scale tech team &amp; convert 3 POCs.<br>
+        Founded ~2025. 2 co-founders (EPFL/Harvard/ETH).
+      </p>
+    </div>
+    <div class="profile-card">
+      <h4>Business Model</h4>
+      <p>
+        <span class="tag-inline">B2B SaaS</span>
+        <span class="tag-inline">Flat Fee + Performance</span>
+        <span class="tag-inline">Enterprise Contract</span><br><br>
+        Flat fee: annual price per MW under management.<br>
+        Performance: 1% of incremental unlocked revenue.<br>
+        Gross margins: <strong>80–90%</strong>. Customer payback: &lt;3 months.
+      </p>
+    </div>
+    <div class="profile-card">
+      <h4>Geography &amp; Traction</h4>
+      <p>
+        <span class="tag-inline">US 🇺🇸 (Top-20 operator — $50M ACV)</span>
+        <span class="tag-inline">UK 🇬🇧 (Verne Global — $2.6M ACV)</span>
+        <span class="tag-inline">LATAM 🌎 (KIC — $675K ACV)</span>
+        <span class="tag-inline">France 🇫🇷</span><br><br>
+        3 POCs agreed in 2 months. 112 data centers in pipeline.
+      </p>
+    </div>
+    <div class="profile-card">
+      <h4>Product &amp; Technology</h4>
+      <p>AI operating system that uses <strong>Reinforcement Learning</strong> to model how real electrical/cooling demand impacts infrastructure. Processes design files + operational data + contracts to identify "stranded" power (up to 20-30% of capacity). Provides <strong>read-only, auditable guidance</strong> with risk scores — not autonomous control. Zero-hardware, pure software integration via existing APIs.</p>
+    </div>
+    <div class="profile-card">
+      <h4>Target Customer &amp; Market</h4>
+      <p>Colocation operators &amp; large enterprise data center portfolios (primary ICP). Pain: facilities run at 60–80% utilization due to conservative design limits set years prior. Unlocking 1–2 MW = millions in incremental revenue. TAM: <strong>$30B annual software opportunity</strong>. Target: $300M–$500M ARR by Year 5.</p>
+    </div>
+    <div class="profile-card">
+      <h4>Key Bottlenecks &amp; Mentor Needs</h4>
+      <ul class="bottleneck-list">
+        <li>Data center operator network &amp; industry credibility (operators trust barrier)</li>
+        <li>Enterprise sales cycle acceleration for $1M–$50M contracts</li>
+        <li>Energy sector domain expertise for technical credibility</li>
+        <li>Performance-based pricing model validation &amp; optimization</li>
+        <li>US market entry strategy &amp; top-20 operator conversion</li>
+        <li>Technical team building — RL/AI for physical systems</li>
+        <li>Fundraising narrative vs AI-automation incumbents (Phaidra, Hammerhead)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENCE BANNER -->
+<div class="confidence-banner">
+  <div class="conf-left">
+    <h3>⚡ Global Confidence Score — 76 / 100</h3>
+    <p>Strong energy sector coverage (5 mentors with direct energy/infrastructure backgrounds). Cloud infrastructure represented at senior level (AWS Head of Europe). Functional skills well-covered for B2B enterprise sales and pricing strategy. Gap identified: no direct data center operator profile in the pool, and limited US-market representation. The highly specific niche of "AI for DC power optimization" makes perfect matching harder than standard cybersecurity or SaaS verticals — but the energy + infrastructure adjacent profiles provide solid bridging mentorship.</p>
+  </div>
+  <div class="conf-score-block">
+    <div class="conf-score-num">76</div>
+    <div class="conf-score-label">/ 100</div>
+  </div>
+  <div class="conf-bar-wrap">
+    <div class="conf-bar-bg">
+      <div class="conf-bar-fill" style="width:76%"></div>
+    </div>
+    <div class="conf-bar-labels"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+  </div>
+</div>
+
+<!-- TOP MENTORS -->
+<section class="mentors-section" id="top-mentors">
+  <div class="section-header">
+    <div class="section-icon icon-teal">⭐</div>
+    <div>
+      <div class="section-title">Top Mentors</div>
+      <div class="section-subtitle">Score ≥ 8.5 / 10 · 5 mentors · Elite domain match · Explicit Inovexus endorsements included</div>
+    </div>
+  </div>
+
+  <div class="tier-intro">
+    <div class="tier-badge-big">Tier 1 · Top</div>
+    <div class="tier-intro-text">
+      <h3>5 mentors with elite fit to Nerva AI's needs</h3>
+      <p>All five bring direct energy, cloud infrastructure, or AI strategy expertise combined with senior B2B enterprise credentials — directly addressing Nerva's operator trust barrier and enterprise conversion challenge. Two mentors (Fabrice Marque, Philippe Boue) are explicitly endorsed by the Inovexus team based on direct interaction.</p>
+    </div>
+  </div>
+
+  <div class="mentor-grid">
+
+    <!-- 1. Fabrice Marque -->
+    <div class="mentor-card top">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-top">1</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Fabrice Marque</div>
+          <span class="mentor-tier-badge badge-top">TOP MENTOR ★ INOVEXUS ENDORSED</span>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">9.0</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Explicitly recommended by Inovexus based on direct engagement — described as providing "great feedback." Deep AI strategy expertise with direct involvement in Inovexus AI platform development. His ability to bridge AI product design with enterprise deployment is critical for Nerva's explainable, read-only recommendation engine. Brings investor lens and tech go-to-market depth.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">AI Strategy</span><span class="tag tag-sector">Deep Tech</span><span class="tag tag-sector">Infrastructure Software</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">AI Product</span><span class="tag tag-skill">Platform Strategy</span><span class="tag tag-skill">Enterprise Deployment</span><span class="tag tag-skill">Angel Investing</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Fabrice+Marque" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 2. Gustavo Massuia -->
+    <div class="mentor-card top">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-top">2</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Gustavo Massuia</div>
+          <span class="mentor-tier-badge badge-top">TOP MENTOR</span>
+          <div class="mentor-location">📍 France / EU / LATAM</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">8.9</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:89%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Head of Europe South at AWS — the highest-level cloud infrastructure executive in the mentor base. Ex-KPMG Partner (cloud/AI/5G), IBM Partner (Telecom/Media), Ericsson LATAM. His AWS position provides direct access to hyperscaler clients and colocation partner ecosystems critical to Nerva's commercialization. LATAM experience is directly relevant to the KIC (Mexico) POC and future expansion.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Cloud / Infrastructure</span><span class="tag tag-sector">AI Transformation</span><span class="tag tag-sector">Telecom Infrastructure</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Enterprise B2B Sales</span><span class="tag tag-skill">C-Level Engagement</span><span class="tag tag-skill">Cloud Strategy</span><span class="tag tag-skill">LATAM Markets</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span><span class="tag tag-geo">LATAM</span><span class="tag tag-geo">US</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Gustavo+Massuia+AWS" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 3. Philippe Boue -->
+    <div class="mentor-card top">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-top">3</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Philippe Boue</div>
+          <span class="mentor-tier-badge badge-top">TOP MENTOR ★ INOVEXUS ENDORSED</span>
+          <div class="mentor-location">📍 France / International</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">8.8</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:88%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Explicitly recommended by Inovexus based on direct engagement. Demonstrates deep expertise in grid management, resource optimization, and AI-powered matching systems — precisely Nerva's core capabilities. His analytical depth (recommended investment budget over deal count; proposed more granular geographic categorization) shows the operator-level thinking Nerva needs. Strong infrastructure and energy sector network.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Grid / Energy</span><span class="tag tag-sector">Infrastructure</span><span class="tag tag-sector">AI Platforms</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Resource Optimization</span><span class="tag tag-skill">Investment Analysis</span><span class="tag tag-skill">Strategic Positioning</span><span class="tag tag-skill">GTM</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span><span class="tag tag-geo">International</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Philippe+Boue" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 4. Philippe Peters -->
+    <div class="mentor-card top">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-top">4</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Philippe Peters</div>
+          <span class="mentor-tier-badge badge-top">TOP MENTOR</span>
+          <div class="mentor-location">📍 France / APAC / International</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">8.6</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:86%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> 30-35 years consulting (McKinsey / BCG) with deep specialization in energy and industrial sectors — the exact domain Nerva is disrupting. MIT executive program in AI technologies &amp; business strategy. 10 years APAC operations brings international scaling experience. His pattern recognition on energy infrastructure transformation is directly applicable to Nerva's "power optimization as a service" model.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy &amp; Industrial</span><span class="tag tag-sector">Strategy Consulting</span><span class="tag tag-sector">AI in Business</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Corporate Strategy</span><span class="tag tag-skill">Transformation</span><span class="tag tag-skill">AI Business Strategy</span><span class="tag tag-skill">International Ops</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">APAC</span><span class="tag tag-geo">LATAM</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Philippe+Peters+McKinsey" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 5. David Le Gall-Røste -->
+    <div class="mentor-card top">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-top">5</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">David Le Gall-Røste</div>
+          <span class="mentor-tier-badge badge-top">TOP MENTOR</span>
+          <div class="mentor-location">📍 France / Nordic</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">8.5</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> 25 years in energy sector — Schlumberger (oilfield infrastructure analytics), two founded energy consulting companies, decarbonization and energy transition specialist. His background in quantifying energy headroom and infrastructure system modeling mirrors Nerva's core methodology. Nordic presence is relevant for Verne Global (UK/Nordic operator) and data center energy density markets.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy</span><span class="tag tag-sector">Infrastructure Analytics</span><span class="tag tag-sector">Decarbonization</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Energy Consulting</span><span class="tag tag-skill">B2B Sales</span><span class="tag tag-skill">Infrastructure Systems</span><span class="tag tag-skill">Fundraising</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">Nordic</span><span class="tag tag-geo">UK</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=David+Le+Gall+energy" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUALIFIED MENTORS -->
+<section class="mentors-section" id="qualified-mentors" style="background:#f8fafc;padding:2.5rem">
+  <div class="section-header">
+    <div class="section-icon icon-blue">🎯</div>
+    <div>
+      <div class="section-title">Qualified Mentors</div>
+      <div class="section-subtitle">Score 7.0–8.4 / 10 · 10 mentors · Strong adjacent expertise and functional skills</div>
+    </div>
+  </div>
+
+  <div class="tier-intro" style="background:linear-gradient(135deg,#1a3a6b,#0d2b4e)">
+    <div class="tier-badge-big">Tier 2 · Qualified</div>
+    <div class="tier-intro-text">
+      <h3>10 mentors with strong adjacent expertise for Nerva AI's scale phase</h3>
+      <p>These mentors bring critical functional skills — pricing strategy, cloud architecture, energy infrastructure, industrial B2B sales — that address Nerva's operational bottlenecks during the POC-to-production conversion phase.</p>
+    </div>
+  </div>
+
+  <div class="mentor-grid">
+
+    <!-- 6. Fabrice Poulin -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">6</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Fabrice Poulin</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">8.0</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Electronics background + energy sector consulting with expertise in renewable energies, hydrogen, and battery systems. Proven understanding of grid infrastructure constraints — directly analogous to the electrical system modeling at the heart of Nerva's platform. Prior evaluation of Fused (energy startup) demonstrates hands-on energy sector mentor credibility.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy</span><span class="tag tag-sector">Renewables</span><span class="tag tag-sector">Electronics / Grid</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Energy Consulting</span><span class="tag tag-skill">Sector Advisory</span><span class="tag tag-skill">B2B Strategy</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Fabrice+Poulin+energy" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 7. Marco Di Luca -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">7</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Marco Di Luca</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Italy / EU / US</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.9</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:79%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Founder of BCG/Bain's Global Pricing &amp; Revenue Management Center — uniquely qualified to validate Nerva's hybrid flat-fee + performance-based pricing model. Silicon Valley immersion + personal AI lab investor brings understanding of AI B2B enterprise sales dynamics, including the Microsoft/SAP distribution challenge that mirrors Nerva's operator trust barrier.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Consulting</span><span class="tag tag-sector">AI / Tech</span><span class="tag tag-sector">B2B Enterprise</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Pricing &amp; Revenue</span><span class="tag tag-skill">AI B2B Strategy</span><span class="tag tag-skill">Enterprise Sales</span><span class="tag tag-skill">Fundraising</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Italy</span><span class="tag tag-geo">EU</span><span class="tag tag-geo">US</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Marco+Di+Luca+BCG+Bain" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 8. Gabriele Tuccillo -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">8</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Gabriele Tuccillo</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Italy / Switzerland</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.8</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Co-founder of Atlante (NHOA Group) — Southern Europe's largest fast-charging network integrating energy storage and digital optimization platforms. NHOA Energy manages utility-scale storage with digital management layers directly analogous to Nerva's approach. PwC + Hilti background provides M&amp;A and operational depth for scale-up.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy Storage</span><span class="tag tag-sector">Infrastructure Tech</span><span class="tag tag-sector">Digital Energy</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Corporate Strategy</span><span class="tag tag-skill">M&amp;A</span><span class="tag tag-skill">Investor Relations</span><span class="tag tag-skill">Operations</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Italy</span><span class="tag tag-geo">Switzerland</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Gabriele+Tuccillo+Atlante" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 9. Stefano Lena -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">9</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Stefano Lena</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Italy / EU</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.8</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Built a cloud abstraction infrastructure platform serving hyperscalers (AWS, Azure, GCP), with Kubernetes/Terraform architecture and 20 industrial clients. Firsthand experience selling cloud infrastructure software to enterprise organizations with 37% organic growth validates a similar GTM motion to Nerva's. Technical architecture depth aligns with Nerva's API integration model.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Cloud Infrastructure</span><span class="tag tag-sector">DevOps / Platform</span><span class="tag tag-sector">Industrial SaaS</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Technical Architecture</span><span class="tag tag-skill">Cloud B2B Sales</span><span class="tag tag-skill">Scaling</span><span class="tag tag-skill">Fundraising</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Italy</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Stefano+Lena+cloud" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 10. Christophe Verbaere -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">10</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Christophe Verbaere</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.7</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:77%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Dual profile of rare value: CNES trajectory optimization engineer (space launch systems) + Microsoft enterprise cloud strategist. His experience in physical system optimization algorithms (CNES) mirrors Nerva's RL framework for infrastructure modeling. Microsoft enterprise role brings hyperscaler partnership development capabilities, critical for Nerva's Azure/cloud-adjacent positioning.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Cloud / Microsoft</span><span class="tag tag-sector">Optimization Systems</span><span class="tag tag-sector">Aerospace Tech</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">System Optimization</span><span class="tag tag-skill">Enterprise Strategy</span><span class="tag tag-skill">Cloud Partnerships</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Christophe+Verbaere+Microsoft" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 11. Ella Etienne -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">11</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Ella Etienne-Denoy</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.6</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Founder of Green Soluce (acquired by CBRE, $30B company) — a digital energy management platform that sold SaaS solutions to real estate operators optimizing building energy consumption. Directly analogous model to Nerva: software layer on top of physical infrastructure generating measurable energy efficiency ROI for large operators. IoT + digital twin expertise maps to Nerva's real-time monitoring stack.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy Management</span><span class="tag tag-sector">PropTech</span><span class="tag tag-sector">Digital Twin / IoT</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Founder / Exit</span><span class="tag tag-skill">SaaS GTM</span><span class="tag tag-skill">Operator Sales</span><span class="tag tag-skill">Angel Investing</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Ella+Etienne+Green+Soluce" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 12. Gary Brown -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">12</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Gary Brown</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Sweden</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.6</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:76%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Fractional CxO &amp; business angel actively investing in EnergyTech. Former Global Director at CTEK (IoT-enabled EV charging management, €47M aftermarket revenue) with direct experience monetizing hardware-adjacent software products for industrial operators. Nordic positioning covers the Verne Global (Nordic-rooted UK operator) relationship. Strong antenna for Scandinavian market sourcing.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">EnergyTech</span><span class="tag tag-sector">IoT / Industrial</span><span class="tag tag-sector">Automotive</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Product Strategy</span><span class="tag tag-skill">GTM</span><span class="tag tag-skill">Digital Transformation</span><span class="tag tag-skill">Team Building</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Sweden</span><span class="tag tag-geo">Nordic</span><span class="tag tag-geo">UK</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Gary+Brown+CTEK+Sweden" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 13. Alberto Lombardi -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">13</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Alberto Lombardi</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Italy / EU</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.5</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Senior executive (Philips, News Corp, Italian Post) with deep refocus on energy &amp; utility sector — explicitly interested in clean tech, energy transition, and active mentoring involvement. His utility sector network (where data centers are key clients) and angel investor posture make him a valuable connector for operator introductions across EU markets.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Energy / Utilities</span><span class="tag tag-sector">Clean Tech</span><span class="tag tag-sector">Sustainability</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">B2B Strategy</span><span class="tag tag-skill">Product Management</span><span class="tag tag-skill">Business Dev</span><span class="tag tag-skill">Angel Investing</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Italy</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Alberto+Lombardi+energy+Philips" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 14. Christian Skytt -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">14</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Christian Skytt</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 Denmark / Nordic</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.4</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:74%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Managing Director of Cegal Danmark — a leading Nordic cloud and infrastructure provider — with CDO/CCO-level commercial excellence. Direct experience scaling B2B SaaS and cloud infrastructure products (SaaS, databases, cloud services) to enterprise clients. His DanBAN (Danish Business Angels) network adds Nordic data center market access, relevant for Verne Global's Nordic-heavy operations.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">Cloud / Infrastructure</span><span class="tag tag-sector">B2B SaaS</span><span class="tag tag-sector">Nordic Tech</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Commercial Excellence</span><span class="tag tag-skill">SaaS Scaling</span><span class="tag tag-skill">Engineering Teams</span><span class="tag tag-skill">Angel</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">Denmark</span><span class="tag tag-geo">Nordic</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Christian+Skytt+Cegal" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+    <!-- 15. Guillaume Balas -->
+    <div class="mentor-card qualified">
+      <div class="mentor-header-row">
+        <div class="mentor-rank rank-qual">15</div>
+        <div class="mentor-name-block">
+          <div class="mentor-name">Guillaume Balas</div>
+          <span class="mentor-tier-badge badge-qual">QUALIFIED MENTOR</span>
+          <div class="mentor-location">📍 France</div>
+        </div>
+        <div class="score-block">
+          <div class="dmf-score">7.3</div>
+          <div class="dmf-label">DMF Score</div>
+          <div class="score-bar-wrap"><div class="score-bar-bg"><div class="score-bar-fill" style="width:73%"></div></div></div>
+        </div>
+      </div>
+      <div class="mentor-rationale">
+        <strong>Why This Match:</strong> Arts et Métiers engineer who co-founded and sold an API management platform (acquired 2016). His engineering background covers digital twin and grid concepts (relevant to Nerva's technical layer) while his commercial journey — connecting engineering, sales, and digital marketing — reflects the exact GTM challenge Nerva faces converting technically-complex POCs to production contracts.
+      </div>
+      <div class="tags-area">
+        <div class="tag-row"><span class="tag-row-label">🎯 Sector</span><span class="tag tag-sector">API / Platform Tech</span><span class="tag tag-sector">Digital Energy</span><span class="tag tag-sector">B2B SaaS</span></div>
+        <div class="tag-row"><span class="tag-row-label">🔧 Skills</span><span class="tag tag-skill">Engineering</span><span class="tag tag-skill">B2B Sales</span><span class="tag tag-skill">Product Exit</span><span class="tag tag-skill">Digital Marketing</span></div>
+        <div class="tag-row"><span class="tag-row-label">🌍 Geo</span><span class="tag tag-geo">France</span><span class="tag tag-geo">EU</span></div>
+      </div>
+      <a href="https://www.linkedin.com/search/results/people/?keywords=Guillaume+Balas+API" class="linkedin-link" target="_blank">🔗 Search on LinkedIn</a>
+    </div>
+
+  </div>
+
+  <div style="background:linear-gradient(135deg,#fff8e1,#fff3cd);border-radius:12px;padding:1.2rem 1.6rem;border-left:4px solid #e07b25;margin-top:1rem">
+    <p style="font-size:0.85rem;color:#334155"><strong style="color:#a8591a">⚠ Coverage Gap Noted:</strong> The 411-mentor base currently contains no direct data center operator profiles (no ex-VP Engineering from AWS/Equinix/Digital Realty) and limited US-based mentors. This is the primary driver of the 76/100 confidence score. <strong>Recommendation:</strong> Supplement the mentoring team with outreach to Inovexus US network contacts with direct DC operator experience to close Nerva's #1 bottleneck (operator trust &amp; access).</p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+  <div class="section-header">
+    <div class="section-icon icon-teal">📊</div>
+    <div>
+      <div class="section-title">Visual Dashboard</div>
+      <div class="section-subtitle">Based on 15 matched mentors (Top + Qualified) from 411 evaluated</div>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="stat-grid" style="margin-top:1.5rem">
+    <div class="stat-item">
+      <div class="stat-val">411</div>
+      <div class="stat-label">Total Evaluated</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">15</div>
+      <div class="stat-label">Matched (≥ 7.0)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">8.76</div>
+      <div class="stat-label">Avg Score — Top Tier</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">7.68</div>
+      <div class="stat-label">Avg Score — Qualified</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">76/100</div>
+      <div class="stat-label">Global Confidence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">3.6%</div>
+      <div class="stat-label">Match Rate</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+
+    <!-- Score Distribution Histogram -->
+    <div class="chart-card">
+      <div class="chart-title">Score Distribution <span class="chart-subtitle">All 15 matched mentors</span></div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:150px;padding:0 1rem 0 0.5rem">
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end">
+          <div style="font-size:0.72rem;font-weight:700;color:#fff;margin-bottom:2px">2</div>
+          <div style="width:100%;background:linear-gradient(180deg,#1a3a6b,#0f1b2d);border-radius:4px 4px 0 0;height:40%"></div>
+          <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;text-align:center">7.0–7.4</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end">
+          <div style="font-size:0.72rem;font-weight:700;color:#fff;margin-bottom:2px">3</div>
+          <div style="width:100%;background:linear-gradient(180deg,#1a3a6b,#0f1b2d);border-radius:4px 4px 0 0;height:60%"></div>
+          <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;text-align:center">7.5–7.9</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end">
+          <div style="font-size:0.72rem;font-weight:700;color:#fff;margin-bottom:2px">2</div>
+          <div style="width:100%;background:linear-gradient(180deg,#1a3a6b,#0f1b2d);border-radius:4px 4px 0 0;height:40%"></div>
+          <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;text-align:center">8.0–8.4</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end">
+          <div style="font-size:0.72rem;font-weight:700;color:#fff;margin-bottom:2px">3</div>
+          <div style="width:100%;background:linear-gradient(180deg,#0288d1,#29b6f6);border-radius:4px 4px 0 0;height:60%"></div>
+          <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;text-align:center">8.5–8.9</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end">
+          <div style="font-size:0.72rem;font-weight:700;color:#fff;margin-bottom:2px">5</div>
+          <div style="width:100%;background:linear-gradient(180deg,#29b6f6,#0288d1);border-radius:4px 4px 0 0;height:100%"></div>
+          <div style="font-size:0.68rem;color:#94a3b8;margin-top:4px;text-align:center">9.0+</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:12px;justify-content:center">
+        <span style="display:flex;align-items:center;gap:4px;font-size:0.72rem;color:#64748b"><span style="width:12px;height:12px;background:linear-gradient(135deg,#29b6f6,#0288d1);border-radius:2px;display:inline-block"></span>Top Mentors (≥8.5)</span>
+        <span style="display:flex;align-items:center;gap:4px;font-size:0.72rem;color:#64748b"><span style="width:12px;height:12px;background:linear-gradient(135deg,#1a3a6b,#0f1b2d);border-radius:2px;display:inline-block"></span>Qualified (7.0–8.4)</span>
+      </div>
+    </div>
+
+    <!-- Confidence Level Distribution (horizontal bar) -->
+    <div class="chart-card">
+      <div class="chart-title">Confidence Level by Mentor <span class="chart-subtitle">Score / 10</span></div>
+      <div class="bar-chart" style="margin-top:0.5rem">
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Fabrice Marque ★</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,#29b6f6,#0288d1)">9.0</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Gustavo Massuia</span><div class="bar-track"><div class="bar-fill" style="width:89%;background:linear-gradient(90deg,#29b6f6,#0288d1)">8.9</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Philippe Boue ★</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:linear-gradient(90deg,#29b6f6,#0288d1)">8.8</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Philippe Peters</span><div class="bar-track"><div class="bar-fill" style="width:86%;background:linear-gradient(90deg,#29b6f6,#0288d1)">8.6</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">David Le Gall-Røste</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#29b6f6,#0288d1)">8.5</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Fabrice Poulin</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">8.0</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Marco Di Luca</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.9</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Gabriele Tuccillo</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.8</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Stefano Lena</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.8</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Christophe Verbaere</span><div class="bar-track"><div class="bar-fill" style="width:77%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.7</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Ella Etienne-Denoy</span><div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.6</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Gary Brown</span><div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.6</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Alberto Lombardi</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.5</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Christian Skytt</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.4</div></div></div>
+        <div class="bar-row"><span class="bar-label" style="min-width:130px;font-size:0.72rem">Guillaume Balas</span><div class="bar-track"><div class="bar-fill" style="width:73%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">7.3</div></div></div>
+      </div>
+      <div style="margin-top:0.5rem;font-size:0.72rem;color:#94a3b8">★ = Explicitly endorsed by Inovexus team</div>
+    </div>
+
+    <!-- Geographic Distribution -->
+    <div class="chart-card">
+      <div class="chart-title">Geographic Coverage <span class="chart-subtitle">Mentors per region</span></div>
+      <div class="bar-chart" style="margin-top:0.5rem">
+        <div class="bar-row"><span class="bar-label">France 🇫🇷</span><div class="bar-track"><div class="bar-fill" style="width:80%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">8</div></div><span class="bar-val">8</span></div>
+        <div class="bar-row"><span class="bar-label">Italy 🇮🇹</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">4</div></div><span class="bar-val">4</span></div>
+        <div class="bar-row"><span class="bar-label">Nordic / DK 🇩🇰🇸🇪</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">3</div></div><span class="bar-val">3</span></div>
+        <div class="bar-row"><span class="bar-label">Switzerland 🇨🇭</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">2</div></div><span class="bar-val">2</span></div>
+        <div class="bar-row"><span class="bar-label">UK 🇬🇧</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">1</div></div><span class="bar-val">1</span></div>
+        <div class="bar-row"><span class="bar-label">LATAM / Global 🌎</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:linear-gradient(90deg,#3b82f6,#1d4ed8)">2</div></div><span class="bar-val">2</span></div>
+        <div class="bar-row"><span class="bar-label">US 🇺🇸</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#e07b25,#a8591a)">1</div></div><span class="bar-val">⚠ 1</span></div>
+      </div>
+      <div style="margin-top:0.8rem;font-size:0.75rem;color:#e07b25">⚠ US coverage gap: top-20 operator POC requires US market expertise</div>
+    </div>
+
+    <!-- Sector Expertise Distribution -->
+    <div class="chart-card">
+      <div class="chart-title">Sector Expertise Distribution <span class="chart-subtitle">Frequency across matched mentors</span></div>
+      <div class="bar-chart" style="margin-top:0.5rem">
+        <div class="bar-row"><span class="bar-label">Energy / Utilities</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:linear-gradient(90deg,#0288d1,#29b6f6)">7</div></div><span class="bar-val">7</span></div>
+        <div class="bar-row"><span class="bar-label">Cloud / Infrastructure</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#0288d1,#29b6f6)">6</div></div><span class="bar-val">6</span></div>
+        <div class="bar-row"><span class="bar-label">AI / Deep Tech</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:linear-gradient(90deg,#0288d1,#29b6f6)">4</div></div><span class="bar-val">4</span></div>
+        <div class="bar-row"><span class="bar-label">Industrial Tech / IoT</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:linear-gradient(90deg,#0288d1,#29b6f6)">4</div></div><span class="bar-val">4</span></div>
+        <div class="bar-row"><span class="bar-label">B2B SaaS</span><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#0288d1,#29b6f6)">5</div></div><span class="bar-val">5</span></div>
+        <div class="bar-row"><span class="bar-label">Strategy Consulting</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#0288d1,#29b6f6)">3</div></div><span class="bar-val">3</span></div>
+        <div class="bar-row"><span class="bar-label">Data Center (direct)</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:linear-gradient(90deg,#e07b25,#a8591a)">1</div></div><span class="bar-val">⚠ 1</span></div>
+      </div>
+    </div>
+
+    <!-- Mentoring Skills Distribution Full Width -->
+    <div class="chart-card full-width">
+      <div class="chart-title">Mentoring Skills Distribution <span class="chart-subtitle">Coverage across 15 matched mentors — mapped to Nerva AI bottlenecks</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:0.5rem">
+        <div class="bar-chart">
+          <div class="bar-row"><span class="bar-label">Energy Domain Expertise</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:linear-gradient(90deg,#e07b25,#c0621a)">7</div></div><span class="bar-val">7</span></div>
+          <div class="bar-row"><span class="bar-label">Enterprise B2B Sales</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#e07b25,#c0621a)">6</div></div><span class="bar-val">6</span></div>
+          <div class="bar-row"><span class="bar-label">Cloud / Infrastructure</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#e07b25,#c0621a)">6</div></div><span class="bar-val">6</span></div>
+          <div class="bar-row"><span class="bar-label">Corporate Strategy</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#e07b25,#c0621a)">6</div></div><span class="bar-val">6</span></div>
+          <div class="bar-row"><span class="bar-label">Fundraising</span><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#e07b25,#c0621a)">5</div></div><span class="bar-val">5</span></div>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-row"><span class="bar-label">Pricing / Revenue Models</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">4</div></div><span class="bar-val">4</span></div>
+          <div class="bar-row"><span class="bar-label">AI Product Strategy</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">4</div></div><span class="bar-val">4</span></div>
+          <div class="bar-row"><span class="bar-label">International Expansion</span><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">5</div></div><span class="bar-val">5</span></div>
+          <div class="bar-row"><span class="bar-label">Technical Architecture</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">3</div></div><span class="bar-val">3</span></div>
+          <div class="bar-row"><span class="bar-label">Angel / M&A Network</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">6</div></div><span class="bar-val">6</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottleneck Coverage Full Width -->
+    <div class="chart-card full-width">
+      <div class="chart-title">Nerva AI Bottleneck Coverage <span class="chart-subtitle">How well the mentor pool addresses each stated need</span></div>
+      <div class="coverage-grid" style="margin-top:1rem">
+        <div class="coverage-row">
+          <span class="coverage-label">Energy Sector Domain Credibility</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:87%;background:linear-gradient(90deg,#0288d1,#29b6f6)">7 mentors with direct energy/utility expertise</div></div>
+          <span class="coverage-score" style="color:#0288d1">87%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">Enterprise B2B Sales &amp; C-Suite Access</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:80%;background:linear-gradient(90deg,#0288d1,#29b6f6)">6 mentors with senior enterprise B2B credentials</div></div>
+          <span class="coverage-score" style="color:#0288d1">80%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">Performance-Based Pricing Validation</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:67%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">4 mentors with pricing &amp; revenue model expertise</div></div>
+          <span class="coverage-score" style="color:#1a3a6b">67%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">Cloud / Infrastructure Technical Depth</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:73%;background:linear-gradient(90deg,#1a3a6b,#0f1b2d)">6 mentors with cloud/infrastructure background</div></div>
+          <span class="coverage-score" style="color:#1a3a6b">73%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">US Market Entry &amp; Operator Strategy</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:47%;background:linear-gradient(90deg,#e07b25,#a8591a)">~3 mentors with US market exposure</div></div>
+          <span class="coverage-score" style="color:#e07b25">47%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">AI / RL for Physical Systems (Technical)</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:40%;background:linear-gradient(90deg,#e07b25,#a8591a)">2 mentors with AI/optimization engineering depth</div></div>
+          <span class="coverage-score" style="color:#e07b25">40%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">Data Center Operator Network (Direct)</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:25%;background:linear-gradient(90deg,#dc2626,#991b1b)">1 direct (Gustavo via AWS) + 2 adjacent</div></div>
+          <span class="coverage-score" style="color:#dc2626">25%</span>
+        </div>
+        <div class="coverage-row">
+          <span class="coverage-label">Fundraising Narrative &amp; Pre-Seed Positioning</span>
+          <div class="coverage-track"><div class="coverage-fill" style="width:60%;background:linear-gradient(90deg,#7c3aed,#5b21b6)">5 mentors with fundraising &amp; investor networks</div></div>
+          <span class="coverage-score" style="color:#7c3aed">60%</span>
+        </div>
+      </div>
+      <div style="margin-top:1.2rem;background:#fff8f0;border-radius:8px;padding:1rem;border-left:3px solid #e07b25">
+        <p style="font-size:0.82rem;color:#334155"><strong style="color:#0f1b2d">⚠ Critical gap:</strong> Direct data center operator contacts (VP Infra at Equinix/Digital Realty/CyrusOne-level) are absent from the current pool. This is Nerva's most acute trust barrier. <strong>Suggested action:</strong> Activate Gustavo Massuia (AWS) immediately as he is closest to DC operators, and consider outreach to ex-data center executives outside the current 411 for Tier 1 support.</p>
+      </div>
+    </div>
+
+    <!-- Historical Comparison Full Width -->
+    <div style="margin-top:1.5rem;grid-column:1/-1">
+      <div class="chart-card" style="border:1px solid #e1e8f0;width:100%">
+        <div class="chart-title">Historical AI Match Score Comparison <span class="chart-subtitle">Nerva AI vs. past Inovexus startups</span></div>
+        <div style="display:grid;grid-template-columns:3fr 2fr;gap:2.5rem;margin-top:1rem;align-items:start">
+
+          <!-- Bar chart: sorted high to low, Nerva AI highlighted -->
+          <div class="bar-chart" style="gap:14px">
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Pilea</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:95%;background:linear-gradient(90deg,#1a3a6b,#2a4d7e);font-size:0.8rem">9.5</div></div>
+              <span class="bar-val" style="font-size:0.82rem">9.5</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Flumes</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:88%;background:linear-gradient(90deg,#1a3a6b,#2a4d7e);font-size:0.8rem">8.8</div></div>
+              <span class="bar-val" style="font-size:0.82rem">8.8</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Lemrock</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#1a3a6b,#2a4d7e);font-size:0.8rem">8.5</div></div>
+              <span class="bar-val" style="font-size:0.82rem">8.5</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">OnSource</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:85%;background:linear-gradient(90deg,#1a3a6b,#2a4d7e);font-size:0.8rem">8.5</div></div>
+              <span class="bar-val" style="font-size:0.82rem">8.5</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Owuba</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:84%;background:linear-gradient(90deg,#1a3a6b,#2a4d7e);font-size:0.8rem">8.4</div></div>
+              <span class="bar-val" style="font-size:0.82rem">8.4</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem;font-weight:700;color:#29b6f6">Nerva AI ⚡</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#0288d1,#29b6f6);font-size:0.8rem">7.6</div></div>
+              <span class="bar-val" style="font-size:0.82rem;font-weight:700;color:#29b6f6">7.6</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Blumana</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:70%;background:linear-gradient(90deg,#94a3b8,#64748b);font-size:0.8rem">7.0</div></div>
+              <span class="bar-val" style="font-size:0.82rem">7.0</span>
+            </div>
+            <div class="bar-row" style="gap:12px">
+              <span class="bar-label" style="min-width:90px;font-size:0.82rem">Glober AI</span>
+              <div class="bar-track" style="height:28px"><div class="bar-fill" style="width:69%;background:linear-gradient(90deg,#e07b25,#a8591a);font-size:0.8rem">6.9</div></div>
+              <span class="bar-val" style="font-size:0.82rem">6.9</span>
+            </div>
+            <div style="margin-top:0.5rem;padding-top:0.8rem;border-top:1px dashed #e1e8f0">
+              <span style="font-size:0.78rem;color:#64748b">Portfolio avg: <strong>8.14</strong> &nbsp;|&nbsp; Nerva AI: <strong style="color:#29b6f6">7.6</strong> &nbsp;(−0.54 vs avg — unique niche)</span>
+            </div>
+          </div>
+
+          <!-- Callouts -->
+          <div style="display:flex;flex-direction:column;gap:0.8rem">
+            <div style="background:linear-gradient(135deg,#e1f5fe,#f0faff);border-radius:10px;padding:1rem;border-left:4px solid #0288d1">
+              <div style="font-size:0.78rem;font-weight:700;color:#0277bd;margin-bottom:4px">📊 Nerva AI ranks 6th out of 8</div>
+              <div style="font-size:0.82rem;color:#334155;line-height:1.5">Score of <strong>7.6</strong> reflects the highly specialized niche of "AI for data center power management" — a domain not directly present among the 411 mentors. This is not a quality issue but a specificity premium: the domain is emerging and underrepresented in most mentor networks globally.</div>
+            </div>
+            <div style="background:#f8fafc;border-radius:10px;padding:1rem;border-left:4px solid #1a3a6b">
+              <div style="font-size:0.78rem;font-weight:700;color:#0f1b2d;margin-bottom:4px">🔍 Why the niche matters</div>
+              <div style="font-size:0.82rem;color:#334155;line-height:1.5">Startups like OnSource (8.5) or Pilea (9.5) operate in well-established mentor-rich niches. Nerva AI's intersection of RL/AI + electrical engineering + enterprise SaaS for data centers is novel — the adjacent coverage (energy + cloud) is strong, but the exact overlap is rare globally.</div>
+            </div>
+            <div style="background:#fff8f0;border-radius:10px;padding:1rem;border-left:4px solid #e07b25">
+              <div style="font-size:0.78rem;font-weight:700;color:#a8591a;margin-bottom:4px">⚡ Positive signal</div>
+              <div style="font-size:0.82rem;color:#334155;line-height:1.5">Nerva outperforms Blumana (7.0) and Glober AI (6.9). The score being above 7.5 signals that meaningful mentor support is available. 2 explicit Inovexus endorsements (Fabrice Marque, Philippe Boue) are a strong quality signal beyond the quantitative score.</div>
+            </div>
+            <div style="background:#f8fafc;border-radius:10px;padding:0.8rem 1rem;display:flex;justify-content:space-around;gap:1rem">
+              <div style="text-align:center">
+                <div style="font-size:1.6rem;font-weight:700;color:#0f1b2d">8.14</div>
+                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.5px">Portfolio Avg</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:1.6rem;font-weight:700;color:#29b6f6">7.6</div>
+                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.5px">Nerva Score</div>
+              </div>
+              <div style="text-align:center">
+                <div style="font-size:1.6rem;font-weight:700;color:#e07b25">6th</div>
+                <div style="font-size:0.7rem;color:#64748b;text-transform:uppercase;letter-spacing:0.5px">Ranking / 8</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /charts-grid -->
+</section>
+
+<footer>
+  <div><strong>Inovexus</strong> · Mentor Matching Engine · Nerva AI Report · March 2026</div>
+  <div>411 mentors evaluated · 15 matched · DMF Weighted Scoring Model (v2.0)</div>
+  <div><a href="#top" style="color:#29b6f6;text-decoration:none">⬆ Back to top</a></div>
+</footer>
+
+</div><!-- /container -->
+</body>
+</html>
